@@ -1,0 +1,12 @@
+# v1: local PDF mode (ingest.py, graph_agent.py, main.py, query.py)
+langchain
+langchain-openai
+langchain-community
+langchain-chroma
+langchain-text-splitters
+langgraph
+chromadb
+pypdf
+python-dotenv
+tiktoken
+rich

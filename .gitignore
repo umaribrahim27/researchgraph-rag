@@ -46,3 +46,9 @@ temp/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+# Private planning notes
+BLUEPRINT.md
+
+# Gradio runtime files
+.gradio/
+flagged/
