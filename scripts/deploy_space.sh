@@ -17,10 +17,17 @@ colorFrom: indigo
 colorTo: blue
 sdk: gradio
 sdk_version: 6.33.0
+python_version: "3.12"
 app_file: app.py
 pinned: false
 short_description: Live tour of a supervisor/subagent research assistant
 ---
 YAML
 cat "$ROOT/README.md"; } > "$STAGE/README.md"
-hf upload "$SPACE" "$STAGE" . --repo-type space --commit-message "Deploy from GitHub $(git -C "$ROOT" rev-parse --short HEAD)"
+# upload_folder never tries to create the Space (creating one defaults to paid hardware)
+python3 - "$SPACE" "$STAGE" "Deploy from GitHub $(git -C "$ROOT" rev-parse --short HEAD)" <<'PY'
+import sys
+from huggingface_hub import HfApi
+HfApi().upload_folder(repo_id=sys.argv[1], folder_path=sys.argv[2], repo_type="space", commit_message=sys.argv[3])
+print("uploaded")
+PY
