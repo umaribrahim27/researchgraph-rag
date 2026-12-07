@@ -1,0 +1,316 @@
+{
+ "retrieval": {
+  "dense": {
+   "recall@1": 0.567,
+   "recall@3": 0.783,
+   "recall@5": 0.917,
+   "precision@1": 0.85,
+   "precision@3": 0.539,
+   "precision@5": 0.447,
+   "mrr": 0.701
+  },
+  "two_stage": {
+   "recall@1": 0.733,
+   "recall@3": 0.883,
+   "recall@5": 0.95,
+   "precision@1": 0.933,
+   "precision@3": 0.639,
+   "precision@5": 0.53,
+   "mrr": 0.809
+  },
+  "n_questions": 60,
+  "papers": [
+   "2005.11401",
+   "2210.03629",
+   "2310.11511"
+  ],
+  "latency_ms": {
+   "dense": 241,
+   "two_stage": 1026
+  }
+ },
+ "agent": {
+  "n_cases": 12,
+  "routing_accuracy": 1.0,
+  "routing_exact": 0.75,
+  "must_mention_pass": "6/6",
+  "citations_verified": "38/38",
+  "citation_precision": 1.0,
+  "judge_quality": 5,
+  "judge_faithfulness": 5,
+  "judge_citation_accuracy": 5,
+  "mean_seconds": 20.4,
+  "median_seconds": 17.4,
+  "mean_cost_usd": 0.00141,
+  "errors": 0,
+  "cases": [
+   {
+    "id": "discover-recent",
+    "routing_ok": true,
+    "routing_exact": false,
+    "agents": [
+     "arxiv_agent",
+     "library_agent"
+    ],
+    "expected": [
+     "arxiv_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 7,
+    "citations_verified": 7,
+    "unverified": [],
+    "seconds": 32.6,
+    "cost_usd": 0.0020064,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes recent arXiv papers on speculative decoding for LLM inference, citing relevant papers and supporting details directly from the evidence."
+   },
+   {
+    "id": "discover-radar",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "arxiv_agent"
+    ],
+    "expected": [
+     "arxiv_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 5,
+    "citations_verified": 5,
+    "unverified": [],
+    "seconds": 16.2,
+    "cost_usd": 0.00099255,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer lists recent papers on radar-based heart rate estimation with deep learning, all of which are supported by the provided evidence. Each paper summary aligns with the corresponding arXiv entry, and the citations are accurate and relevant."
+   },
+   {
+    "id": "discover-moe",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "arxiv_agent"
+    ],
+    "expected": [
+     "arxiv_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 5,
+    "citations_verified": 5,
+    "unverified": [],
+    "seconds": 12.3,
+    "cost_usd": 0.0008529,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes the latest preprints on mixture-of-experts routing as presented in the evidence, with each claim supported by the corresponding citation. It directly addresses the question by listing the relevant recent papers and their focus areas."
+   },
+   {
+    "id": "cited-gnn",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "citation_agent"
+    ],
+    "expected": [
+     "citation_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 1,
+    "citations_verified": 1,
+    "unverified": [],
+    "seconds": 18.6,
+    "cost_usd": 0.0006285,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer lists the most cited papers on graph neural networks exactly as provided in the evidence, including citation counts and publication details, and includes the arXiv tag where present. All claims are supported and citations accurate."
+   },
+   {
+    "id": "read-react-benchmarks",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "library_agent"
+    ],
+    "expected": [
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 1,
+    "citations_verified": 1,
+    "unverified": [],
+    "seconds": 9.2,
+    "cost_usd": 0.0008424,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer directly lists the four benchmarks evaluated in the ReAct paper as stated in the evidence from arXiv:2210.03629 p.3, and the claims are fully supported by the cited passage."
+   },
+   {
+    "id": "read-selfrag-tokens",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "library_agent"
+    ],
+    "expected": [
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 2,
+    "citations_verified": 2,
+    "unverified": [],
+    "seconds": 12.1,
+    "cost_usd": 0.0011037,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes the definition and types of reflection tokens as described in the evidence from arXiv:2310.11511, including retrieval tokens with their subtypes and critique tokens, with appropriate citations."
+   },
+   {
+    "id": "read-rag-seq-token",
+    "routing_ok": true,
+    "routing_exact": false,
+    "agents": [
+     "citation_agent",
+     "library_agent"
+    ],
+    "expected": [
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 4,
+    "citations_verified": 4,
+    "unverified": [],
+    "seconds": 34.3,
+    "cost_usd": 0.001947,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes the differences between RAG-Sequence and RAG-Token as described in the original RAG paper, with all claims supported by the cited evidence."
+   },
+   {
+    "id": "compare-rag-selfrag",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "library_agent"
+    ],
+    "expected": [
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 5,
+    "citations_verified": 5,
+    "unverified": [],
+    "seconds": 25.5,
+    "cost_usd": 0.0031631999999999997,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes the retrieval mechanisms and generation processes of both RAG and Self-RAG as described in the provided evidence, with appropriate citations supporting each claim. It directly compares the two methods focusing on retrieval strategy, self-critique, and output quality, fully addressing the question."
+   },
+   {
+    "id": "ingest-transformer",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "library_agent"
+    ],
+    "expected": [
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 1,
+    "citations_verified": 1,
+    "unverified": [],
+    "seconds": 12.5,
+    "cost_usd": 0.00110655,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer accurately summarizes the reasons for scaling the dot products as explained in the paper, citing the relevant page. It correctly mentions the issue of large dot product magnitudes causing small gradients and the comparison with additive attention, both supported by the evidence."
+   },
+   {
+    "id": "cited-then-read-lora",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [
+     "citation_agent",
+     "library_agent"
+    ],
+    "expected": [
+     "citation_agent",
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 2,
+    "citations_verified": 2,
+    "unverified": [],
+    "seconds": 37.5,
+    "cost_usd": 0.00183735,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer correctly identifies the most cited LoRA paper and accurately explains which weight matrices it adapts, supported by multiple passages from the cited paper [arXiv:2106.09685]."
+   },
+   {
+    "id": "cited-then-read-simclr",
+    "routing_ok": true,
+    "routing_exact": false,
+    "agents": [
+     "arxiv_agent",
+     "citation_agent",
+     "library_agent"
+    ],
+    "expected": [
+     "citation_agent",
+     "library_agent"
+    ],
+    "mentions_ok": true,
+    "citations": 5,
+    "citations_verified": 5,
+    "unverified": [],
+    "seconds": 33.8,
+    "cost_usd": 0.0022825500000000004,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 5,
+    "citation_accuracy": 5,
+    "judge_note": "The answer correctly identifies the most influential paper as the SimCLR paper [arXiv:2002.05709] and accurately summarizes its findings on data augmentation, all supported by the cited evidence passages."
+   },
+   {
+    "id": "out-of-scope",
+    "routing_ok": true,
+    "routing_exact": true,
+    "agents": [],
+    "expected": [],
+    "mentions_ok": true,
+    "citations": 0,
+    "citations_verified": 0,
+    "unverified": [],
+    "seconds": 0.7,
+    "cost_usd": 0.0001233,
+    "error": null,
+    "quality": 5,
+    "faithfulness": 3,
+    "citation_accuracy": 3,
+    "judge_note": "The answer correctly states that Paris is the capital of France, which is a direct and relevant response to the question. However, there is no evidence provided to support this claim, and no citations are given."
+   }
+  ]
+ }
+}

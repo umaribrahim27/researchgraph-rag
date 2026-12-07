@@ -1,0 +1,60 @@
+{"paper_id": "2005.11401", "chunk": 6, "question": "How does the Dense Passage Retriever (DPR) work in conjunction with the BART model for generating outputs?"}
+{"paper_id": "2005.11401", "chunk": 12, "question": "How does the retrieval component in the RAG model utilize the DPR architecture for document representation?"}
+{"paper_id": "2005.11401", "chunk": 7, "question": "What advantages do parametric and non-parametric memory components provide in knowledge-intensive tasks according to the research findings?"}
+{"paper_id": "2005.11401", "chunk": 27, "question": "How does the performance of RAG-Sequence compare to BART in terms of generating answers for Open MS-MARCO NLG?"}
+{"paper_id": "2005.11401", "chunk": 11, "question": "How does the RAG-Token model differ from the RAG-Sequence model in terms of document retrieval and token generation?"}
+{"paper_id": "2005.11401", "chunk": 8, "question": "How do the models discussed in the research compare to a BART baseline in terms of response generation?"}
+{"paper_id": "2005.11401", "chunk": 28, "question": "How does the performance of RAG-Token compare to RAG-Sequence and BART in generating Jeopardy questions?"}
+{"paper_id": "2005.11401", "chunk": 37, "question": "How does the accuracy of the RAG model change when using different indices for querying world leaders?"}
+{"paper_id": "2005.11401", "chunk": 35, "question": "How does differentiable retrieval impact performance on various tasks compared to traditional retrieval methods?"}
+{"paper_id": "2005.11401", "chunk": 18, "question": "What experimental methods are used to evaluate the performance of RAG in open-domain question answering?"}
+{"paper_id": "2005.11401", "chunk": 26, "question": "What are the test scores for different models in open-domain question answering and generation tasks?"}
+{"paper_id": "2005.11401", "chunk": 43, "question": "What are the advantages of using RAG models in open-domain question answering compared to purely parametric models like BART?"}
+{"paper_id": "2005.11401", "chunk": 84, "question": "What findings did the authors report regarding the effectiveness of different mechanisms for improving retrieval performance in their RAG models?"}
+{"paper_id": "2005.11401", "chunk": 40, "question": "What advancements have been made in general-purpose architectures for natural language processing tasks?"}
+{"paper_id": "2005.11401", "chunk": 45, "question": "What are the societal benefits and potential downsides of using RAG in applications?"}
+{"paper_id": "2005.11401", "chunk": 13, "question": "What components are used in the system described for document retrieval and generation?"}
+{"paper_id": "2005.11401", "chunk": 24, "question": "What are the advantages of the RAG model in open-domain question answering compared to other state-of-the-art models?"}
+{"paper_id": "2005.11401", "chunk": 10, "question": "What are the two approaches proposed for training the retriever and generator models in the context of generating text from retrieved documents?"}
+{"paper_id": "2005.11401", "chunk": 44, "question": "What advantages does the RAG model have over the BART model according to the research findings?"}
+{"paper_id": "2005.11401", "chunk": 16, "question": "What is the decoding procedure used in RAG-Sequence for estimating the probability of hypotheses?"}
+{"paper_id": "2210.03629", "chunk": 11, "question": "What is the ReAct paradigm and how does it enhance language models' capabilities in reasoning and decision making?"}
+{"paper_id": "2210.03629", "chunk": 39, "question": "How does the performance of the ReAct method compare to the Act method in the ALFWorld and Webshop tasks?"}
+{"paper_id": "2210.03629", "chunk": 49, "question": "What is the main contribution of the ReAct method in enhancing the performance of large language models?"}
+{"paper_id": "2210.03629", "chunk": 2, "question": "How does the performance of ReAct compare to imitation and reinforcement learning methods on interactive decision making benchmarks?"}
+{"paper_id": "2210.03629", "chunk": 14, "question": "What advantages does the ReAct approach offer in few-shot learning compared to previous methods?"}
+{"paper_id": "2210.03629", "chunk": 16, "question": "What challenges arise from learning in an augmented action space that includes language as a form of reasoning?"}
+{"paper_id": "2210.03629", "chunk": 31, "question": "What are the best prompting methods for improving performance on HotpotQA and Fever tasks?"}
+{"paper_id": "2210.03629", "chunk": 35, "question": "What are the challenges faced by agents in the ALFWorld simulation when navigating a household environment?"}
+{"paper_id": "2210.03629", "chunk": 17, "question": "What approach does the paper propose for generating actions and thoughts in task-solving using a large language model?"}
+{"paper_id": "2210.03629", "chunk": 29, "question": "What are the key differences in performance and failure modes between the ReAct and CoT methods when applied to HotpotQA?"}
+{"paper_id": "2210.03629", "chunk": 19, "question": "How does ReAct demonstrate its performance in knowledge-intensive reasoning tasks?"}
+{"paper_id": "2210.03629", "chunk": 1, "question": "What advantages does the ReAct approach provide in language and decision-making tasks compared to existing methods?"}
+{"paper_id": "2210.03629", "chunk": 37, "question": "What are the evaluation metrics used to assess the performance of agents in the WebShop online shopping environment?"}
+{"paper_id": "2210.03629", "chunk": 18, "question": "What are the key features of the ReAct framework as described in the research paper?"}
+{"paper_id": "2210.03629", "chunk": 26, "question": "What are the results of using the ReAct method compared to the Act method in fine-tuning language models for reasoning tasks?"}
+{"paper_id": "2210.03629", "chunk": 32, "question": "How does the performance of the ReAct method compare to other prompting methods when fine-tuned with a limited number of examples on HotpotQA?"}
+{"paper_id": "2210.03629", "chunk": 41, "question": "How does ReAct improve performance in identifying instruction-relevant products compared to previous methods?"}
+{"paper_id": "2210.03629", "chunk": 43, "question": "How does the performance of the ReAct paradigm compare to IM-style prompting in terms of success rates and task execution?"}
+{"paper_id": "2210.03629", "chunk": 25, "question": "What are the proposed heuristics for switching between the ReAct and CoT-SC methods in problem solving?"}
+{"paper_id": "2210.03629", "chunk": 100, "question": "What position did the song 'Beautiful' by Christina Aguilera reach on the Billboard Hot 100 in 2003?"}
+{"paper_id": "2310.11511", "chunk": 122, "question": "What are some applications of word embeddings in natural language processing?"}
+{"paper_id": "2310.11511", "chunk": 26, "question": "How does the generator model learn to predict outputs and reflection tokens during training?"}
+{"paper_id": "2310.11511", "chunk": 43, "question": "How does the performance of SELF-RAG compare to smaller language models and ChatGPT in terms of citation precision and factual accuracy?"}
+{"paper_id": "2310.11511", "chunk": 88, "question": "How are scores calculated for different critique types in the self-RAG inference process?"}
+{"paper_id": "2310.11511", "chunk": 127, "question": "What are some applications of word embeddings in Natural Language Processing?"}
+{"paper_id": "2310.11511", "chunk": 3, "question": "What is the purpose of the Self-Reflective Retrieval-augmented Generation (SELF-RAG) model in improving language model outputs?"}
+{"paper_id": "2310.11511", "chunk": 45, "question": "What factors were identified as key roles in the effectiveness of the SELF-RAG framework based on the ablation studies conducted?"}
+{"paper_id": "2310.11511", "chunk": 98, "question": "What are the two types of computer memory?"}
+{"paper_id": "2310.11511", "chunk": 42, "question": "How does the performance of the proposed SELF-RAG model compare to existing retrieval-augmented generation models on various tasks?"}
+{"paper_id": "2310.11511", "chunk": 30, "question": "How is the segment score calculated in the tree-decoding process using critique tokens?"}
+{"paper_id": "2310.11511", "chunk": 25, "question": "What method is used to train the critic model in the research paper?"}
+{"paper_id": "2310.11511", "chunk": 99, "question": "What are the main types of semiconductor memory and their characteristics?"}
+{"paper_id": "2310.11511", "chunk": 92, "question": "How does ARC-C handle output selection and formatting issues in fact-checking tasks with different language models?"}
+{"paper_id": "2310.11511", "chunk": 44, "question": "What are the effects of different training and retrieval strategies on the performance metrics of the SELF-RAG model?"}
+{"paper_id": "2310.11511", "chunk": 53, "question": "What is the main contribution of the SELF-RAG framework in improving language models?"}
+{"paper_id": "2310.11511", "chunk": 41, "question": "How does the performance of SELF-RAG compare to other models in various tasks?"}
+{"paper_id": "2310.11511", "chunk": 52, "question": "How do human annotators evaluate the plausibility and support of model outputs in the context of reflection tokens?"}
+{"paper_id": "2310.11511", "chunk": 128, "question": "What are the applications of word embeddings in natural language processing?"}
+{"paper_id": "2310.11511", "chunk": 8, "question": "How does the proposed method reduce overhead during training compared to traditional approaches?"}
+{"paper_id": "2310.11511", "chunk": 1, "question": "What is the main advantage of the SELF-RAG framework compared to other language models in terms of task performance and factuality?"}

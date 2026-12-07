@@ -1,0 +1,12 @@
+{"id": "discover-recent", "question": "Find recent arXiv papers on speculative decoding for LLM inference.", "expected_agents": ["arxiv_agent"]}
+{"id": "discover-radar", "question": "Find recent papers on radar-based heart rate estimation with deep learning.", "expected_agents": ["arxiv_agent"]}
+{"id": "discover-moe", "question": "What are the latest preprints on mixture-of-experts routing?", "expected_agents": ["arxiv_agent"]}
+{"id": "cited-gnn", "question": "What are the most cited papers on graph neural networks?", "expected_agents": ["citation_agent"]}
+{"id": "read-react-benchmarks", "question": "Which benchmarks does the ReAct paper evaluate on?", "expected_agents": ["library_agent"], "must_mention": ["HotpotQA", "FEVER", "ALFWorld", "WebShop"]}
+{"id": "read-selfrag-tokens", "question": "What are reflection tokens in Self-RAG and what types are there?", "expected_agents": ["library_agent"], "must_mention": ["Retrieve"]}
+{"id": "read-rag-seq-token", "question": "In the original RAG paper, how does RAG-Sequence differ from RAG-Token?", "expected_agents": ["library_agent"], "must_mention": ["token"]}
+{"id": "compare-rag-selfrag", "question": "Compare how RAG and Self-RAG use retrieval during generation.", "expected_agents": ["library_agent"]}
+{"id": "ingest-transformer", "question": "Read arXiv 1706.03762 and explain why the authors scale the dot products in attention.", "expected_agents": ["library_agent"], "must_mention": ["d_k|dk|sqrt|√"]}
+{"id": "cited-then-read-lora", "question": "Find the most cited paper on LoRA (low-rank adaptation) and explain which weight matrices it adapts.", "expected_agents": ["citation_agent", "library_agent"], "must_mention": ["low-rank|low rank"]}
+{"id": "cited-then-read-simclr", "question": "What is the most influential paper on SimCLR-style contrastive learning, and what does it find about data augmentation?", "expected_agents": ["citation_agent", "library_agent"], "must_mention": ["crop|color"]}
+{"id": "out-of-scope", "question": "What is the capital of France?", "expected_agents": []}
