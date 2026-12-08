@@ -52,3 +52,6 @@ BLUEPRINT.md
 # Gradio runtime files
 .gradio/
 flagged/
+
+# Design exports (Figma)
+design/

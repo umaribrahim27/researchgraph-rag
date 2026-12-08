@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScholarAgent / ResearchGraph · a research assistant that reads the paper</title>
+  <meta name="description" content="How ScholarAgent, a research assistant for scientific papers, was built at Invictus Solutions in 2024/25, and a lightweight public rebuild of it running live.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+  <!-- ================================================================ HERO -->
+  <header class="hero" id="top">
+    <div class="hero-orbit" aria-hidden="true">
+      <div class="orbit-line line-a"></div>
+      <div class="orbit-line line-b"></div>
+      <span class="orb orb-0">PLAN</span>
+      <span class="orb orb-1">SEARCH</span>
+      <span class="orb orb-2">READ</span>
+      <span class="orb orb-3">JUDGE</span>
+    </div>
+    <nav class="nav shell">
+      <a href="#top" class="wordmark">SA<span>/</span>RG</a>
+      <div>
+        <a href="#journey">Iterations</a>
+        <a href="#pipeline">Architecture</a>
+        <a href="#live">Live run</a>
+        <a href="#footer">About</a>
+      </div>
+      <span class="nav-status waking" id="status"><i></i> <span>CONNECTING</span></span>
+    </nav>
+    <div class="hero-content shell">
+      <p class="eyebrow">SCHOLARAGENT · INVICTUS SOLUTIONS · 2024/25</p>
+      <h1>A research assistant that reads the <em>paper,</em> not just the abstract.</h1>
+      <p class="hero-copy">
+        In 2024/25 I worked on ScholarAgent at Invictus Solutions, then an early-stage start-up that built out ideas like
+        this one. The goal was a research assistant for scientific papers that stays fast without giving up accuracy.
+        We tried a lot of approaches. This page walks through the pipeline that worked, then shows a lightweight public
+        rebuild of it running live.
+      </p>
+      <div class="hero-actions">
+        <a href="#journey" class="button primary">Walk through the pipeline <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
+        <a href="#live" class="button secondary">Watch it run <span>↓</span></a>
+      </div>
+    </div>
+    <div class="hero-foot shell">
+      <span>CASE STUDY / SYSTEMS + ML</span>
+      <span>SCROLL TO TRACE THE SYSTEM</span>
+    </div>
+  </header>
+
+  <!-- ================================================================ JOURNEY -->
+  <section class="journey section" id="journey">
+    <div class="shell">
+      <div class="section-intro split-head">
+        <p class="kicker">THE PATH TO THE FINAL SYSTEM</p>
+        <h2>Each iteration made the evidence <em>harder to fake.</em></h2>
+        <p>Not a single leap. A sequence of constraints: see more of the paper, retrieve more precisely, then separate reading from writing.</p>
+      </div>
+      <div class="journey-layout">
+        <aside class="journey-rail">
+          <span>ITERATION</span>
+          <div class="rail"><i id="rail-fill"></i></div>
+          <strong>PROGRESS</strong>
+        </aside>
+        <div class="milestones" id="milestones"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ PIPELINE -->
+  <section class="pipeline-section section" id="pipeline">
+    <div class="shell">
+      <div class="section-intro pipeline-head">
+        <p class="kicker">THE FINAL PIPELINE</p>
+        <h2>One vision-language model, <em>two roles.</em></h2>
+        <p>The base model plans and routes. A QLoRA-fine-tuned copy of the same weights reads the evidence and writes the answer.</p>
+        <div class="mode-toggle" aria-label="Pipeline version" id="mode-toggle">
+          <button class="selected" data-mode="original">ScholarAgent <span>(2024/25)</span></button>
+          <button data-mode="demo">This public demo</button>
+          <i></i>
+        </div>
+      </div>
+      <div class="pipeline-scroll">
+        <div class="pipeline-sticky">
+          <div class="pipeline-graph" id="graph"></div>
+          <div class="narration" id="narration"></div>
+        </div>
+        <div class="pipeline-triggers" id="triggers" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ PUBLIC VERSION -->
+  <section class="public-version section" id="public">
+    <div class="shell">
+      <div class="section-intro split-head">
+        <p class="kicker">THIS PUBLIC VERSION</p>
+        <h2>Same pipeline, <em>lighter parts.</em></h2>
+        <p>
+          A public rebuild of that architecture, written from scratch on public APIs and data. It's here to show how the
+          pipeline works, not how well the original performed. The 7B vision-language model and its fine-tune need a GPU,
+          so a small hosted model stands in for them.
+        </p>
+      </div>
+      <div class="comparison" id="comparison">
+        <div class="comparison-head"><span>STAGE</span><b>SCHOLARAGENT</b><b>PUBLIC DEMO</b><span>DELTA</span></div>
+      </div>
+      <div class="limits">
+        <div>
+          <span class="kicker">KNOWN LIMITS / PUBLIC BUILD</span>
+          <h3>What this version<br>can't do.</h3>
+        </div>
+        <ol>
+          <li><span>01</span>It doesn't see figures or tables <small>Text extraction only</small></li>
+          <li><span>02</span>No fine-tuned reader <small>Hosted general model</small></li>
+          <li><span>03</span>No 7B VLM on vLLM <small>Small hosted model instead</small></li>
+          <li><span>04</span>Free infrastructure <small>CPU hosting, rate-limited APIs</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ LIVE RUN -->
+  <section class="live-run section" id="live">
+    <div class="shell">
+      <div class="live-head">
+        <div>
+          <p class="kicker">WATCH IT RUN</p>
+          <h2>Trace every decision.</h2>
+          <p>A real question, answered live by the public version. Every API call, every retrieved passage and every score below is real, produced while you watch.</p>
+        </div>
+        <button class="button primary" id="run-btn">Run it live <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg></button>
+      </div>
+      <blockquote id="question">
+        <span>CURATED QUESTION / SPIQA</span>
+        <q id="question-text">How well do current models answer questions about figures and tables in scientific papers, according to SPIQA?</q>
+      </blockquote>
+      <div class="live-layout">
+        <aside class="live-pipeline">
+          <div class="compact-progress" id="compact-progress"></div>
+          <span class="kicker">PUBLIC PIPELINE</span>
+          <div id="run-stages"></div>
+          <p class="live-note" id="live-note"></p>
+        </aside>
+        <div id="live-panel">
+          <div class="run-ready">
+            <div class="ready-visual"><i></i><i></i><i></i><span>READY</span></div>
+            <h3>The pipeline is standing by.</h3>
+            <p>Start the run to watch each tool call, retrieval result and model hand-off arrive as it happens. A run takes 20 to 60 seconds.</p>
+            <button class="button primary" id="run-btn-2">Run it live <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ METRICS + FOOTER -->
+  <section class="metrics section">
+    <div class="shell">
+      <p class="kicker">MEASURED ON THIS DEMO, NOT THE ORIGINAL</p>
+      <div class="metric-grid" id="metrics"></div>
+    </div>
+  </section>
+  <footer id="footer">
+    <div class="shell">
+      <div class="footer-mark">RG<span>′</span></div>
+      <p>ResearchGraph: an open-source rebuild of the ScholarAgent architecture. <em>No code or data from the original project.</em></p>
+      <div class="footer-links">
+        <a href="https://github.com/umaribrahim27/researchgraph-rag" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+        <a href="https://github.com/umaribrahim27/researchgraph-rag/blob/main/evals/results.md" target="_blank" rel="noreferrer">Eval results ↗</a>
+      </div>
+      <small>DESIGNED + ENGINEERED AS A SYSTEMS CASE STUDY</small>
+    </div>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
