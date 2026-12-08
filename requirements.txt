@@ -1,4 +1,4 @@
-# v2: live demo (app.py, researchgraph/, evals/). For v1 local PDF mode see requirements-v1.txt
+# ResearchGraph live demo (app.py, researchgraph/, evals/). The first version has its own: basic_idea/requirements.txt
 gradio==6.33.0
 langchain==1.5.2
 langchain-core==1.9.2

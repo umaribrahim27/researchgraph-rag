@@ -6,7 +6,7 @@ SPACE="${1:?usage: scripts/deploy_space.sh <user>/<space>}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-cp -R "$ROOT/app.py" "$ROOT/requirements.txt" "$ROOT/researchgraph" "$ROOT/evals" "$STAGE/"
+cp -R "$ROOT/app.py" "$ROOT/requirements.txt" "$ROOT/researchgraph" "$ROOT/evals" "$ROOT/web" "$STAGE/"
 find "$STAGE" -name __pycache__ -prune -exec rm -rf {} +
 # Spaces read their config from YAML front matter in README.md; the GitHub README stays clean.
 { cat <<'YAML'

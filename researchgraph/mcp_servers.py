@@ -5,6 +5,10 @@ directly: every external action goes through an MCP tool call.
   scholar  :8102  search_citations          (Semantic Scholar, OpenAlex fallback)
   library  :8103  ingest_paper, search_papers, list_papers, compare_retrieval
 
+Each tool returns text for the agent. Tools also prefix one line of request metadata
+(URL, latency, source, cache status, ranks) marked with META_PREFIX; the agent layer
+strips it before the model sees the result and forwards it to the UI.
+
 Run one:  python -m researchgraph.mcp_servers library
 """
 
@@ -15,6 +19,7 @@ import logging
 import os
 import sys
 import threading
+import time
 from collections import defaultdict
 
 import anyio
@@ -24,7 +29,14 @@ from . import sources
 
 PORTS = {"arxiv": 8101, "scholar": 8102, "library": 8103}
 PRELOAD = [p for p in os.getenv("PRELOAD_PAPERS", "2005.11401,2210.03629,2310.11511").split(",") if p]
+# Papers older than this are re-downloaded when asked for again, so a live run shows real ingestion.
+INGEST_TTL = int(os.getenv("INGEST_TTL", "1800"))
+META_PREFIX = "@@meta "
 log = logging.getLogger("researchgraph.mcp")
+
+
+def with_meta(meta: dict, text: str) -> str:
+    return META_PREFIX + json.dumps(meta, separators=(",", ":")) + "\n" + text
 
 
 def _server(name: str, instructions: str) -> FastMCP:
@@ -48,14 +60,20 @@ async def search_arxiv(query: str, max_results: int = 5, sort: str = "relevance"
     """Search arXiv preprints. Returns arXiv id, title, date, authors and abstract excerpt.
     sort: 'relevance' (default) or 'recent' (newest submissions first)."""
     n = max(1, min(int(max_results), 8))
-    papers = await anyio.to_thread.run_sync(sources.arxiv_search, query, n, "recent" if sort == "recent" else "relevance")
+    res = await anyio.to_thread.run_sync(sources.arxiv_search, query, n, "recent" if sort == "recent" else "relevance")
+    papers = res["papers"]
+    meta = {
+        "kind": "api", "source": res["source"], "fallback": res["fallback"], "url": res["url"], "ms": res["ms"],
+        "cached": res["cached"], "attempts": res["attempts"],
+        "results": [{"id": p["id"], "title": p["title"], "date": p["published"]} for p in papers],
+    }
     if not papers:
-        return "No arXiv results. Try fewer or broader keywords."
+        return with_meta(meta, "No arXiv results. Try fewer or broader keywords.")
     out = []
     for p in papers:
         authors = ", ".join(p["authors"][:3]) + (" et al." if len(p["authors"]) > 3 else "")
         out.append(f"[arXiv:{p['id']}] {p['title']} ({p['published']}; {authors})\n  {p['abstract'][:400]}...")
-    return "\n".join(out)
+    return with_meta(meta, "\n".join(out))
 
 
 # ---------------------------------------------------------------- Scholar
@@ -67,19 +85,27 @@ async def search_citations(query: str, max_results: int = 5, sort: str = "citati
     """Find published papers with citation counts and venues (Semantic Scholar, with OpenAlex as fallback).
     sort: 'citations' (most cited first, default) or 'relevance'."""
     n = max(1, min(int(max_results), 8))
-    source, papers = await anyio.to_thread.run_sync(
+    res = await anyio.to_thread.run_sync(
         sources.citation_search, query, n, "relevance" if sort == "relevance" else "citations"
     )
+    papers = res["papers"]
+    meta = {
+        "kind": "api", "source": res["source"], "fallback": res["fallback"], "url": res["url"], "ms": res["ms"],
+        "cached": res["cached"], "attempts": res["attempts"],
+        "results": [{"title": p["title"], "year": p["year"], "citations": p["citations"], "arxiv": p["arxiv"],
+                     "venue": p["venue"]} for p in papers],
+    }
+    label = res["source"] + (" (fallback: Semantic Scholar rate limited)" if res["fallback"] else "")
     if not papers:
-        return f"No results from {source}."
-    lines = [f"Source: {source}"]
+        return with_meta(meta, f"No results from {label}.")
+    lines = [f"Source: {label}"]
     for p in papers:
         ref = f"[arXiv:{p['arxiv']}]" if p["arxiv"] else "[no arXiv id]"
         lines.append(
             f"{p['title']} ({p['year']}, {p['venue'] or 'venue n/a'}) citations={p['citations']} {ref}\n"
             f"  {p['abstract'][:250]}"
         )
-    return "\n".join(lines)
+    return with_meta(meta, "\n".join(lines))
 
 
 # ---------------------------------------------------------------- Library
@@ -97,20 +123,32 @@ def store():
     return _store
 
 
-def ingest_sync(raw_id: str) -> str:
+def ingest_sync(raw_id: str) -> tuple[str, dict]:
     pid = sources.arxiv_id(raw_id)
     with _ingest_locks[pid]:
         st = store()
         if st.has(pid):
             info = st.papers[pid]
-            return f"arXiv:{pid} is already in the library ({info['title']}; {info['chunks']} chunks)."
-        meta = sources.arxiv_metadata(pid) or {"id": pid, "title": pid}
-        pages = sources.arxiv_pdf_pages(pid)
-        stats = st.add_paper(pid, {"title": meta["title"], "published": meta.get("published", "")}, pages)
-        return (
-            f"Ingested arXiv:{pid} \"{meta['title']}\": {stats['pages']} pages -> {stats['chunks']} chunks, "
+            age = time.time() - info.get("added", 0)
+            if age < INGEST_TTL:
+                meta = {"kind": "ingest", "id": pid, "title": info["title"], "cached": True, "pages": info["pages"],
+                        "chunks": info["chunks"], "age_s": round(age)}
+                return f"arXiv:{pid} is already in the library ({info['title']}; {info['chunks']} chunks).", meta
+            st.remove(pid)  # stale: ingest again so the run shows the real pipeline
+        pdf = sources.arxiv_pdf(pid)
+        meta_api = sources.arxiv_metadata(pid)
+        title = (meta_api or {}).get("title") or pdf["title"] or pid
+        stats = st.add_paper(pid, {"title": title, "published": (meta_api or {}).get("published", "")}, pdf["pages"])
+        meta = {
+            "kind": "ingest", "id": pid, "title": title, "cached": False, "url": pdf["url"],
+            "bytes": pdf["bytes"], "download_ms": pdf["download_ms"], "total_pages": pdf["total_pages"],
+            "pages": stats["pages"], "chunks": stats["chunks"], "embed_s": stats["embed_seconds"],
+        }
+        text = (
+            f"Ingested arXiv:{pid} \"{title}\": {stats['pages']} pages -> {stats['chunks']} chunks, "
             f"embedded in {stats['embed_seconds']}s. Now searchable with search_papers."
         )
+        return text, meta
 
 
 @library.tool()
@@ -118,9 +156,18 @@ async def ingest_paper(arxiv_id: str) -> str:
     """Download an arXiv paper's PDF, chunk it, embed it and index it in the vector store.
     Required before search_papers can read that paper. Accepts ids like 2005.11401."""
     try:
-        return await anyio.to_thread.run_sync(ingest_sync, arxiv_id)
+        text, meta = await anyio.to_thread.run_sync(ingest_sync, arxiv_id)
+        return with_meta(meta, text)
     except ValueError as e:
-        return f"Could not ingest: {e}"
+        return with_meta({"kind": "ingest", "error": str(e)}, f"Could not ingest: {e}")
+    except Exception as e:  # download failures should not crash the agent
+        return with_meta({"kind": "ingest", "error": f"{type(e).__name__}"}, f"Could not download arXiv:{arxiv_id} right now.")
+
+
+def _hit(h) -> dict:
+    return {"tag": h.tag, "paper": h.paper_id, "page": h.page, "dense_rank": h.dense_rank,
+            "dense": round(h.dense_score, 3), "rerank": None if h.rerank_score is None else round(h.rerank_score, 2),
+            "text": h.text}
 
 
 @library.tool()
@@ -130,25 +177,32 @@ async def search_papers(query: str, arxiv_ids: list[str] | None = None) -> str:
     Optionally restrict to specific arxiv_ids."""
     st = store()
     if not st.papers:
-        return "The library is empty. Ingest a paper first."
+        return with_meta({"kind": "search", "error": "empty"}, "The library is empty. Ingest a paper first.")
     ids = [sources.arxiv_id(i) for i in arxiv_ids] if arxiv_ids else None
     if ids and (missing := [i for i in ids if not st.has(i)]):
-        return f"Not ingested yet: {', '.join(missing)}. Call ingest_paper first."
-    hits = await anyio.to_thread.run_sync(lambda: st.search(query, paper_ids=ids))
+        return with_meta({"kind": "search", "error": "missing"}, f"Not ingested yet: {', '.join(missing)}. Call ingest_paper first.")
+    res = await anyio.to_thread.run_sync(lambda: st.search_detailed(query, paper_ids=ids))
+    hits = res["reranked"]
+    meta = {
+        "kind": "search", "query": query, "papers": ids, "candidates": res["candidates"],
+        "dense_ms": res["dense_ms"], "rerank_ms": res["rerank_ms"],
+        "dense": [_hit(h) for h in res["dense"]], "reranked": [_hit(h) for h in hits],
+    }
     if not hits:
-        return "No matching passages."
-    return "\n\n".join(
+        return with_meta(meta, "No matching passages.")
+    return with_meta(meta, "\n\n".join(
         f"{h.tag} (rerank score {h.rerank_score:.2f}; was dense rank {h.dense_rank})\n{h.text}" for h in hits
-    )
+    ))
 
 
 @library.tool()
 async def list_papers() -> str:
     """List the papers currently in the library."""
     st = store()
+    meta = {"kind": "library", "papers": [{"id": pid, "title": m["title"], "chunks": m["chunks"]} for pid, m in st.papers.items()]}
     if not st.papers:
-        return "The library is empty."
-    return "\n".join(f"[arXiv:{pid}] {m['title']} ({m['chunks']} chunks)" for pid, m in st.papers.items())
+        return with_meta(meta, "The library is empty.")
+    return with_meta(meta, "\n".join(f"[arXiv:{pid}] {m['title']} ({m['chunks']} chunks)" for pid, m in st.papers.items()))
 
 
 @library.tool()
@@ -156,25 +210,18 @@ async def compare_retrieval(query: str, arxiv_ids: list[str] | None = None, k: i
     """(UI only) Dense-only top-k vs two-stage reranked top-k for the same query, as JSON."""
     st = store()
     ids = [sources.arxiv_id(i) for i in arxiv_ids] if arxiv_ids else None
-
-    def run():
-        dense = st.dense(query, k, ids)
-        reranked = st.search(query, k=k, paper_ids=ids)
-        row = lambda h: {"tag": h.tag, "dense_rank": h.dense_rank, "dense": round(h.dense_score, 3),
-                         "rerank": None if h.rerank_score is None else round(h.rerank_score, 2), "text": h.text}
-        return {"dense": [row(h) for h in dense], "reranked": [row(h) for h in reranked]}
-
-    return json.dumps(await anyio.to_thread.run_sync(run))
+    res = await anyio.to_thread.run_sync(lambda: st.search_detailed(query, k=k, paper_ids=ids))
+    return json.dumps({"dense": [_hit(h) for h in res["dense"]], "reranked": [_hit(h) for h in res["reranked"]]})
 
 
 def preload():
-    """Warm the models and ingest a few well-known papers so the tour is instant."""
+    """Warm the models and ingest a few well-known papers so retrieval questions are fast."""
     from .store import embedder, reranker
 
     embedder(), reranker()
     for pid in PRELOAD:
         try:
-            log.warning(ingest_sync(pid))
+            log.warning(ingest_sync(pid)[0])
         except Exception as e:  # never block startup on a flaky download
             log.warning("preload %s failed: %s", pid, e)
 

@@ -127,11 +127,16 @@ class PaperStore:
         ]
         with self._lock:
             self.client.upsert(COLLECTION, points=points)
-            self.papers[paper_id] = {**meta, "pages": len(pages), "chunks": len(texts)}
+            self.papers[paper_id] = {**meta, "pages": len(pages), "chunks": len(texts), "added": time.time()}
             while len(self.papers) > self.max_papers:
                 old, _ = self.papers.popitem(last=False)
                 self._delete(old)
         return {"chunks": len(texts), "pages": len(pages), "embed_seconds": round(time.perf_counter() - t0, 2)}
+
+    def remove(self, paper_id: str):
+        with self._lock:
+            self.papers.pop(paper_id, None)
+            self._delete(paper_id)
 
     def _delete(self, paper_id: str):
         self.client.delete(
@@ -155,10 +160,24 @@ class PaperStore:
 
     def search(self, query: str, k: int = 5, candidates: int = 20, paper_ids: list[str] | None = None) -> list[Hit]:
         """Two-stage: dense top-`candidates`, cross-encoder rerank, keep top-k."""
+        return self.search_detailed(query, k, candidates, paper_ids)["reranked"]
+
+    def search_detailed(self, query: str, k: int = 5, candidates: int = 20, paper_ids: list[str] | None = None) -> dict:
+        """Same as search, plus the dense ranking and the time each stage took (for the UI)."""
+        t0 = time.perf_counter()
         hits = self.dense(query, candidates, paper_ids)
+        dense_ms = round(1000 * (time.perf_counter() - t0))
         if not hits:
-            return []
+            return {"dense": [], "reranked": [], "dense_ms": dense_ms, "rerank_ms": 0, "candidates": 0}
+        t1 = time.perf_counter()
         scores = list(reranker().rerank(query, [h.text for h in hits]))
+        rerank_ms = round(1000 * (time.perf_counter() - t1))
         for h, s in zip(hits, scores):
             h.rerank_score = float(s)
-        return sorted(hits, key=lambda h: -h.rerank_score)[:k]
+        return {
+            "dense": hits[:k],
+            "reranked": sorted(hits, key=lambda h: -h.rerank_score)[:k],
+            "dense_ms": dense_ms,
+            "rerank_ms": rerank_ms,
+            "candidates": len(hits),
+        }
