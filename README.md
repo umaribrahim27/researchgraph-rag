@@ -5,7 +5,7 @@
 live; two-stage retrieval feeds a two-pass reader; every answer carries page-level citations that are checked by code
 and scored by an LLM judge.
 
-**Live project page and demo: [seecsy-researchgraph.hf.space](https://seecsy-researchgraph.hf.space)** (hosted on [Hugging Face Spaces](https://huggingface.co/spaces/seecsy/researchgraph))
+**Live project page and demo: [umaribrahim27-researchgraph.hf.space](https://umaribrahim27-researchgraph.hf.space)** (hosted on [Hugging Face Spaces](https://huggingface.co/spaces/umaribrahim27/researchgraph))
 
 > An open-source reimplementation of the ScholarAgent architecture, rebuilt from scratch on public APIs and data.
 > No code or data from the original project is used.
