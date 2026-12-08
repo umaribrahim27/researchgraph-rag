@@ -131,8 +131,34 @@ async def run(id: str = "spiqa"):
 with gr.Blocks(title="ResearchGraph") as stub:
     gr.Markdown("ResearchGraph runs at the [main page](/).")
 
-app = gr.mount_gradio_app(api, stub, path="/gradio")
+app = gr.mount_gradio_app(api, stub, path="/gradio", ssr_mode=False)  # Spaces enables SSR, whose Node server would take port 7860
 app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
 
+def _port_owner(port: int) -> str:
+    """Debug helper for Spaces: which process is listening on `port` (Linux /proc only)."""
+    try:
+        inodes = set()
+        for f in ("/proc/net/tcp", "/proc/net/tcp6"):
+            for line in open(f).read().splitlines()[1:]:
+                parts = line.split()
+                if int(parts[1].split(":")[1], 16) == port and parts[3] == "0A":
+                    inodes.add(parts[9])
+        owners = []
+        for pid in filter(str.isdigit, os.listdir("/proc")):
+            try:
+                for fd in os.listdir(f"/proc/{pid}/fd"):
+                    link = os.readlink(f"/proc/{pid}/fd/{fd}")
+                    if any(link == f"socket:[{i}]" for i in inodes):
+                        owners.append(f"{pid}: {open(f'/proc/{pid}/cmdline').read().replace(chr(0), ' ')}")
+            except OSError:
+                continue
+        return "; ".join(owners) or ("listening, owner unknown" if inodes else "free")
+    except Exception as e:  # not Linux
+        return f"n/a ({type(e).__name__})"
+
+
 if __name__ == "__main__":
-    uvicorn.run(app, host=os.getenv("GRADIO_SERVER_NAME", "127.0.0.1"), port=int(os.getenv("PORT", "7860")))
+    port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
+    print(f"[startup] port {port}: {_port_owner(port)} | env PORT={os.getenv('PORT')} "
+          f"GRADIO_SERVER_PORT={os.getenv('GRADIO_SERVER_PORT')}", flush=True)
+    uvicorn.run(app, host=os.getenv("GRADIO_SERVER_NAME", "127.0.0.1"), port=port)
