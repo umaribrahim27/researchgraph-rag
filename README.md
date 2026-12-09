@@ -1,22 +1,22 @@
 # ResearchGraph
 
-**A public rebuild of ScholarAgent, a research assistant for scientific papers I worked on at Invictus Solutions
-(2024/25).** A supervisor delegates to three specialist agents that search arXiv and Semantic Scholar and read papers
+**A public rebuild of a research assistant for scientific papers that I worked on in 2024/25, at an early-stage
+start-up.** A supervisor delegates to three specialist agents that search arXiv and Semantic Scholar and read papers
 live; two-stage retrieval feeds a two-pass reader; every answer carries page-level citations that are checked by code
 and scored by an LLM judge.
 
 **Live project page and demo: [umaribrahim27-researchgraph.hf.space](https://umaribrahim27-researchgraph.hf.space)** (hosted on [Hugging Face Spaces](https://huggingface.co/spaces/umaribrahim27/researchgraph))
 
-> An open-source reimplementation of the ScholarAgent architecture, rebuilt from scratch on public APIs and data.
+> An open-source reimplementation of the original project's architecture, rebuilt from scratch on public APIs and data.
 > No code or data from the original project is used.
 
 ## The original, and this public version
 
-ScholarAgent used **one vision-language model in two roles**: the base Qwen2.5-VL-7B planned and routed as the
+The original used **one vision-language model in two roles**: the base Qwen2.5-VL-7B planned and routed as the
 supervisor, and a QLoRA-fine-tuned copy of the same weights read the evidence and wrote the answer. Orchestration was
 built on MCP when it was weeks old (late 2024) and moved to Google ADK when it landed (mid 2025).
 
-| | ScholarAgent (2024/25) | This public demo |
+| | The original (2024/25) | This public version |
 |---|---|---|
 | Orchestration | Supervisor + 3 tool-calling agents (arXiv, Semantic Scholar, live PDF ingestion); MCP, then Google ADK | **Same design:** LangGraph supervisor + 3 agents, each with its own MCP server |
 | Supervisor | Qwen2.5-VL-7B (base) | `gpt-4o-mini` |

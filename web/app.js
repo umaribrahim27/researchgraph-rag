@@ -51,7 +51,7 @@
       demo: { model: "curated question", badge: "same", desc: "The live run below plays a curated question, so every visitor sees a comparable run." } },
     { key: "supervisor", label: "Supervisor", type: "ORCHESTRATION", model: "Qwen2.5-VL-7B · base", shared: true,
       desc: "Plans the work: which agents to call, in what order, and when there is enough evidence. It has no data tools of its own; it can only delegate. Google ADK runs the loop, with session state and step limits.",
-      demo: { model: "gpt-4o-mini · LangGraph", badge: "lighter", desc: "A LangGraph supervisor on gpt-4o-mini. Same job and the same rule: no data tools of its own. Its agents reach their tools through MCP servers, like ScholarAgent's first version." } },
+      demo: { model: "gpt-4o-mini · LangGraph", badge: "lighter", desc: "A LangGraph supervisor on gpt-4o-mini. Same job and the same rule: no data tools of its own. Its agents reach their tools through MCP servers, like the original's first version." } },
     { key: "arxiv", label: "arXiv agent", type: "SEARCH AGENT", model: "arXiv API",
       desc: "Searches arXiv for candidate papers and preprints and reports the best matches back to the supervisor.",
       demo: { model: "arXiv API · OpenAlex fallback", badge: "same", desc: "Same role on the live arXiv API. When arXiv rate-limits, it falls back to OpenAlex's index of arXiv papers, and the run shows it." } },

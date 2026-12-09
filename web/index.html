@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScholarAgent / ResearchGraph · a research assistant that reads the paper</title>
-  <meta name="description" content="How ScholarAgent, a research assistant for scientific papers, was built at Invictus Solutions in 2024/25, and a lightweight public rebuild of it running live.">
+  <title>ResearchGraph · a research assistant that reads the paper</title>
+  <meta name="description" content="How a research assistant for scientific papers was built in 2024/25, and a lightweight public rebuild of it running live.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -23,7 +23,7 @@
       <span class="orb orb-3">JUDGE</span>
     </div>
     <nav class="nav shell">
-      <a href="#top" class="wordmark">SA<span>/</span>RG</a>
+      <a href="#top" class="wordmark">RG<span>′</span></a>
       <div>
         <a href="#journey">Iterations</a>
         <a href="#pipeline">Architecture</a>
@@ -33,11 +33,10 @@
       <span class="nav-status waking" id="status"><i></i> <span>CONNECTING</span></span>
     </nav>
     <div class="hero-content shell">
-      <p class="eyebrow">SCHOLARAGENT · INVICTUS SOLUTIONS · 2024/25</p>
+      <p class="eyebrow">RESEARCH PROJECT · 2024/25 · PUBLIC REBUILD</p>
       <h1>A research assistant that reads the <em>paper,</em> not just the abstract.</h1>
       <p class="hero-copy">
-        In 2024/25 I worked on ScholarAgent at Invictus Solutions, then an early-stage start-up that built out ideas like
-        this one. The goal was a research assistant for scientific papers that stays fast without giving up accuracy.
+        In 2024/25 I worked on this research project at an early-stage start-up that built out ideas like this one. The goal was a research assistant for scientific papers that stays fast without giving up accuracy.
         We tried a lot of approaches. This page walks through the pipeline that worked, then shows a lightweight public
         rebuild of it running live.
       </p>
@@ -79,8 +78,8 @@
         <h2>One vision-language model, <em>two roles.</em></h2>
         <p>The base model plans and routes. A QLoRA-fine-tuned copy of the same weights reads the evidence and writes the answer.</p>
         <div class="mode-toggle" aria-label="Pipeline version" id="mode-toggle">
-          <button class="selected" data-mode="original">ScholarAgent <span>(2024/25)</span></button>
-          <button data-mode="demo">This public demo</button>
+          <button class="selected" data-mode="original">The original <span>(2024/25)</span></button>
+          <button data-mode="demo">This public version</button>
           <i></i>
         </div>
       </div>
@@ -107,7 +106,7 @@
         </p>
       </div>
       <div class="comparison" id="comparison">
-        <div class="comparison-head"><span>STAGE</span><b>SCHOLARAGENT</b><b>PUBLIC DEMO</b><span>DELTA</span></div>
+        <div class="comparison-head"><span>STAGE</span><b>THE ORIGINAL</b><b>THIS PUBLIC VERSION</b><span>DELTA</span></div>
       </div>
       <div class="limits">
         <div>
@@ -168,7 +167,7 @@
   <footer id="footer">
     <div class="shell">
       <div class="footer-mark">RG<span>′</span></div>
-      <p>ResearchGraph: an open-source rebuild of the ScholarAgent architecture. <em>No code or data from the original project.</em></p>
+      <p>ResearchGraph: an open-source rebuild of the original project's architecture. <em>No code or data from the original project.</em></p>
       <div class="footer-links">
         <a href="https://github.com/umaribrahim27/researchgraph-rag" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
         <a href="https://github.com/umaribrahim27/researchgraph-rag/blob/main/evals/results.md" target="_blank" rel="noreferrer">Eval results ↗</a>
