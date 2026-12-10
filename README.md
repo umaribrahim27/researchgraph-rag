@@ -14,7 +14,7 @@ and scored by an LLM judge.
 
 The original used **one vision-language model in two roles**: the base Qwen2.5-VL-7B planned and routed as the
 supervisor, and a QLoRA-fine-tuned copy of the same weights read the evidence and wrote the answer. Orchestration was
-built on MCP when it was weeks old (late 2024) and moved to Google ADK when it landed (mid 2025).
+built on MCP when it was weeks old (late 2024) and moved to Google ADK at the end of 2025.
 
 | | The original (2024/25) | This public version |
 |---|---|---|

@@ -6,9 +6,9 @@
   const MILESTONES = [
     {
       tag: "FOUNDATION", title: "Orchestration",
-      copy: "Built on MCP when it was weeks old: a supervisor directing three tool-calling agents for arXiv search, Semantic Scholar and live PDF ingestion. When Google released ADK in mid 2025, the orchestration moved onto it.",
+      copy: "Built on MCP when it was weeks old: a supervisor directing three tool-calling agents for arXiv search, Semantic Scholar and live PDF ingestion. At the end of 2025, the orchestration moved onto Google ADK.",
       better: "A cleaner tool-calling loop with session state and step limits, on the same tools and the same model.",
-      timeline: ["MCP · late 2024", "Google ADK · mid 2025"],
+      timeline: ["MCP · late 2024", "Google ADK · end of 2025"],
     },
     {
       tag: "STARTING POINT", title: "Abstract-only answers",
